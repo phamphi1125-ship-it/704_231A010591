@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>704-231A010591 | Trang chủ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">704-231A010591</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="baitap01.html">Bài 1</a>
+        <a href="baitap02.html">Bài 2</a>
+        <a href="baitap03.html">Bài 3</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <img src="images/avatar.jpg" alt="Avatar" class="avatar">
+    <h1>BÀI THI FRONTEND</h1>
+    <p>MSSV: <b>231A010591</b></p>
+
+    <div class="tags">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+    </div>
+</header>
+
+<!-- CONTENT -->
+<section class="container">
+    <h2>Bài tập thực hành</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🎠 Bài 1</h3>
+            <p>Carousel hình ảnh, auto slide, responsive</p>
+            <a href="baitap01.html">Xem bài</a>
+        </div>
+
+        <div class="card">
+            <h3>✅ Bài 2</h3>
+            <p>Todo List, LocalStorage, Grid layout</p>
+            <a href="baitap02.html">Xem bài</a>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Bài 3</h3>
+            <p>Game đoán số, animation CSS</p>
+            <a href="baitap03.html">Xem bài</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 – Frontend Exam | 704-MSSV</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

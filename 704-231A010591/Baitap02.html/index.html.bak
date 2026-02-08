@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo List - LocalStorage</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .todo-app {
+            background: #fff;
+            padding: 20px;
+            width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+        }
+
+        .input-group input {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .input-group button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        li {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 5px;
+            align-items: center;
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        li button {
+            cursor: pointer;
+            padding: 5px 8px;
+        }
+
+        .edit {
+            background: #ffc107;
+            border: none;
+        }
+
+        .delete {
+            background: #dc3545;
+            color: #fff;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="todo-app">
+    <h2>📌 Todo List</h2>
+
+    <div class="input-group">
+        <input type="text" id="todoInput" placeholder="Nhập công việc...">
+        <button onclick="addTodo()">Thêm</button>
+    </div>
+
+    <ul id="todoList"></ul>
+</div>
+
+<script>
+    let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+    function saveToLocalStorage() {
+        localStorage.setItem("todos", JSON.stringify(todos));
+    }
+
+    function renderTodos() {
+        const todoList = document.getElementById("todoList");
+        todoList.innerHTML = "";
+
+        todos.forEach((todo, index) => {
+            const li = document.createElement("li");
+
+            li.innerHTML = `
+                <span>${todo}</span>
+                <button class="edit" onclick="editTodo(${index})">Sửa</button>
+                <button class="delete" onclick="deleteTodo(${index})">Xóa</button>
+            `;
+
+            todoList.appendChild(li);
+        });
+    }
+
+    function addTodo() {
+        const input = document.getElementById("todoInput");
+        const value = input.value.trim();
+
+        if (value === "") return alert("Vui lòng nhập công việc!");
+
+        todos.push(value);
+        saveToLocalStorage();
+        renderTodos();
+        input.value = "";
+    }
+
+    function deleteTodo(index) {
+        todos.splice(index, 1);
+        saveToLocalStorage();
+        renderTodos();
+    }
+
+    function editTodo(index) {
+        const newTodo = prompt("Sửa công việc:", todos[index]);
+        if (newTodo !== null && newTodo.trim() !== "") {
+            todos[index] = newTodo.trim();
+            saveToLocalStorage();
+            renderTodos();
+        }
+    }
+
+    renderTodos();
+</script>
+
+</body>
+</html>

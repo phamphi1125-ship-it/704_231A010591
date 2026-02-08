@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Todo List Nâng Cao</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.todo-app {
+    background: #fff;
+    width: 420px;
+    padding: 20px;
+    border-radius: 10px;
+    display: grid;
+    gap: 15px;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    text-align: center;
+}
+
+.input-group {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+}
+
+.add-btn {
+    background: #4CAF50;
+    color: white;
+    padding: 10px 15px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.filters button {
+    padding: 8px;
+    background: #eee;
+    transition: 0.3s;
+}
+
+.filters button.active {
+    background: #667eea;
+    color: white;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+li {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+    background: #f2f2f2;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+li:hover {
+    transform: scale(1.02);
+}
+
+.completed span {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.edit {
+    background: #ffc107;
+    padding: 5px 8px;
+}
+
+.delete {
+    background: #dc3545;
+    color: white;
+    padding: 5px 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="todo-app">
+    <h2>✅ Todo List</h2>
+
+    <div class="input-group">
+        <input type="text" id="todoInput" placeholder="Nhập công việc...">
+        <button class="add-btn" onclick="addTodo()">Thêm</button>
+    </div>
+
+    <div class="filters">
+        <button onclick="setFilter('all')" class="active">Tất cả</button>
+        <button onclick="setFilter('active')">Chưa xong</button>
+        <button onclick="setFilter('done')">Hoàn thành</button>
+    </div>
+
+    <ul id="todoList"></ul>
+</div>
+
+<script>
+let todos = JSON.parse(localStorage.getItem("todos")) || [];
+let filter = "all";
+
+function save() {
+    localStorage.setItem("todos", JSON.stringify(todos));
+}
+
+function render() {
+    const list = document.getElementById("todoList");
+    list.innerHTML = "";
+
+    let filteredTodos = todos.filter(todo => {
+        if (filter === "done") return todo.done;
+        if (filter === "active") return !todo.done;
+        return true;
+    });
+
+    filteredTodos.forEach((todo, index) => {
+        const li = document.createElement("li");
+        if (todo.done) li.classList.add("completed");
+
+        li.innerHTML = `
+            <input type="checkbox" ${todo.done ? "checked" : ""} 
+                onchange="toggleDone(${index})">
+            <span>${todo.text}</span>
+            <button class="edit" onclick="editTodo(${index})">Sửa</button>
+            <button class="delete" onclick="deleteTodo(${index})">Xóa</button>
+        `;
+
+        list.appendChild(li);
+    });
+}
+
+function addTodo() {
+    const input = document.getElementById("todoInput");
+    if (input.value.trim() === "") return;
+
+    todos.push({ text: input.value.trim(), done: false });
+    input.value = "";
+    save();
+    render();
+}
+
+function toggleDone(index) {
+    todos[index].done = !todos[index].done;
+    save();
+    render();
+}
+
+function deleteTodo(index) {
+    todos.splice(index, 1);
+    save();
+    render();
+}
+
+function editTodo(index) {
+    const newText = prompt("Sửa công việc:", todos[index].text);
+    if (newText && newText.trim()) {
+        todos[index].text = newText.trim();
+        save();
+        render();
+    }
+}
+
+function setFilter(type) {
+    filter = type;
+    document.querySelectorAll(".filters button").forEach(btn => btn.classList.remove("active"));
+    event.target.classList.add("active");
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>
